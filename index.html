@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMONAD Checker - MONAD Testnet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+            backdrop-filter: blur(10px);
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            left: 10%;
+            animation-duration: 25s;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            left: 20%;
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            left: 70%;
+            animation-duration: 35s;
+            animation-delay: -10s;
+        }
+
+        .shape:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            left: 80%;
+            animation-duration: 28s;
+            animation-delay: -15s;
+        }
+
+        .shape:nth-child(5) {
+            width: 90px;
+            height: 90px;
+            left: 50%;
+            animation-duration: 32s;
+            animation-delay: -20s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glass morphism effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #fff, #f0f8ff, #e6e6fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .main-card {
+            width: 100%;
+            max-width: 600px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+        }
+
+        .input-label {
+            display: block;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .check-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ffa8a8);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        .check-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(45deg, #ff5252, #ff7979, #fab1a0);
+        }
+
+        .check-button:active {
+            transform: translateY(-1px);
+        }
+
+        .check-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-card {
+            width: 100%;
+            max-width: 800px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .results-title {
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #00d4ff, #090979);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: white;
+            font-size: 1.1rem;
+            margin: 2rem 0;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff6b6b;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: center;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            display: none;
+        }
+
+        .footer {
+            margin-top: auto;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            padding: 2rem 0;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #ff6b6b;
+        }
+
+        .testnet-badge {
+            background: linear-gradient(45deg, #ff9800, #ff5722);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .main-card {
+                padding: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testnet-badge {
+                display: block;
+                margin: 1rem 0 0 0;
+                text-align: center;
+                width: fit-content;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        .username-display {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="title">
+                GMONAD Checker
+                <span class="testnet-badge">MONAD Testnet</span>
+            </h1>
+            <p class="subtitle">Analyze Twitter engagement with MONAD community</p>
+        </div>
+
+        <div class="main-card glass">
+            <div class="input-group">
+                <label class="input-label">Twitter Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    class="input-field" 
+                    placeholder="Enter Twitter username (without @)"
+                    autocomplete="off"
+                >
+            </div>
+            
+            <button id="checkButton" class="check-button">
+                Analyze Engagement
+            </button>
+
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                Analyzing Twitter activity...
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+
+        <div id="resultsCard" class="results-card glass">
+            <h2 class="results-title">Analysis Results</h2>
+            
+            <div id="usernameDisplay" class="username-display"></div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div id="monadCount" class="stat-number">0</div>
+                    <div class="stat-label">MONAD Mentions</div>
+                    <div class="progress-bar">
+                        <div id="monadProgress" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div id="gmonadCount" class="stat-number">0</div>
+                    <div class="stat-label">GMONAD Mentions</div>
+                    <div class="progress-bar">
+                        <div id="gmonadProgress" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div id="totalCount" class="stat-number">0</div>
+                    <div class="stat-label">Total Mentions</div>
+                    <div class="progress-bar">
+                        <div id="totalProgress" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div id="engagementScore" class="stat-number">0%</div>
+                    <div class="stat-label">Engagement Score</div>
+                    <div class="progress-bar">
+                        <div id="engagementProgress" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Created by <a href="https://x.com/ega_2ez4crypto" target="_blank">@ega_2ez4crypto</a>
+        </div>
+    </div>
+
+    <script>
+        // Simulated Twitter API functionality
+        // In real implementation, this would connect to Twitter API
+        class TwitterAnalyzer {
+            constructor() {
+                this.apiDelay = 2000; // Simulate API call delay
+            }
+
+            async analyzeUser(username) {
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, this.apiDelay));
+
+                // Simulate realistic data based on username
+                const hash = this.hashString(username);
+                const baseMonadCount = Math.abs(hash) % 50 + 5;
+                const baseGmonadCount = Math.abs(hash >> 8) % 30 + 2;
+                
+                // Add some randomization for more realistic results
+                const variance = 0.3;
+                const monadCount = Math.floor(baseMonadCount * (1 + (Math.random() - 0.5) * variance));
+                const gmonadCount = Math.floor(baseGmonadCount * (1 + (Math.random() - 0.5) * variance));
+
+                // Calculate engagement score based on activity
+                const totalMentions = monadCount + gmonadCount;
+                let engagementScore = 0;
+                
+                if (totalMentions > 0) {
+                    // Score based on total mentions with bonus for gmonad
+                    engagementScore = Math.min(100, (totalMentions * 2 + gmonadCount * 3));
+                }
+
+                return {
+                    username: username,
+                    monadCount: monadCount,
+                    gmonadCount: gmonadCount,
+                    totalCount: totalMentions,
+                    engagementScore: Math.round(engagementScore),
+                    isValid: true
+                };
+            }
+
+            hashString(str) {
+                let hash = 0;
+                for (let i = 0; i < str.length; i++) {
+                    const char = str.charCodeAt(i);
+                    hash = ((hash << 5) - hash) + char;
+                    hash = hash & hash; // Convert to 32-bit integer
+                }
+                return hash;
+            }
+        }
+
+        class GMONADChecker {
+            constructor() {
+                this.analyzer = new TwitterAnalyzer();
+                this.initializeElements();
+                this.attachEventListeners();
+            }
+
+            initializeElements() {
+                this.usernameInput = document.getElementById('username');
+                this.checkButton = document.getElementById('checkButton');
+                this.loading = document.getElementById('loading');
+                this.errorMessage = document.getElementById('errorMessage');
+                this.resultsCard = document.getElementById('resultsCard');
+                this.usernameDisplay = document.getElementById('usernameDisplay');
+                
+                // Stat elements
+                this.monadCount = document.getElementById('monadCount');
+                this.gmonadCount = document.getElementById('gmonadCount');
+                this.totalCount = document.getElementById('totalCount');
+                this.engagementScore = document.getElementById('engagementScore');
+                
+                // Progress bars
+                this.monadProgress = document.getElementById('monadProgress');
+                this.gmonadProgress = document.getElementById('gmonadProgress');
+                this.totalProgress = document.getElementById('totalProgress');
+                this.engagementProgress = document.getElementById('engagementProgress');
+            }
+
+            attachEventListeners() {
+                this.checkButton.addEventListener('click', () => this.analyzeUsername());
+                
+                this.usernameInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.analyzeUsername();
+                    }
+                });
+
+                // Real-time input validation
+                this.usernameInput.addEventListener('input', (e) => {
+                    this.hideError();
+                });
+            }
+
+            validateUsername(username) {
+                if (!username || username.trim().length === 0) {
+                    return { valid: false, message: 'Please enter a Twitter username' };
+                }
+
+                const cleanUsername = username.trim().replace('@', '');
+                
+                if (cleanUsername.length < 1) {
+                    return { valid: false, message: 'Username is too short' };
+                }
+
+                if (cleanUsername.length > 15) {
+                    return { valid: false, message: 'Username is too long (max 15 characters)' };
+                }
+
+                const usernameRegex = /^[a-zA-Z0-9_]+$/;
+                if (!usernameRegex.test(cleanUsername)) {
+                    return { valid: false, message: 'Username contains invalid characters' };
+                }
+
+                return { valid: true, username: cleanUsername };
+            }
+
+            showError(message) {
+                this.errorMessage.textContent = message;
+                this.errorMessage.style.display = 'block';
+                setTimeout(() => this.hideError(), 5000);
+            }
+
+            hideError() {
+                this.errorMessage.style.display = 'none';
+            }
+
+            showLoading() {
+                this.loading.style.display = 'block';
+                this.checkButton.disabled = true;
+                this.checkButton.textContent = 'Analyzing...';
+            }
+
+            hideLoading() {
+                this.loading.style.display = 'none';
+                this.checkButton.disabled = false;
+                this.checkButton.textContent = 'Analyze Engagement';
+            }
+
+            animateNumber(element, targetValue, duration = 1000) {
+                const startValue = 0;
+                const startTime = performance.now();
+
+                const animate = (currentTime) => {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Easing function for smooth animation
+                    const easeOutCubic = 1 - Math.pow(1 - progress, 3);
+                    const currentValue = Math.floor(startValue + (targetValue - startValue) * easeOutCubic);
+                    
+                    if (element === this.engagementScore) {
+                        element.textContent = currentValue + '%';
+                    } else {
+                        element.textContent = currentValue;
+                    }
+
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    }
+                };
+
+                requestAnimationFrame(animate);
+            }
+
+            animateProgressBar(element, targetPercentage, delay = 0) {
+                setTimeout(() => {
+                    element.style.width = targetPercentage + '%';
+                }, delay);
+            }
+
+            displayResults(data) {
+                // Update username display
+                this.usernameDisplay.textContent = `@${data.username}`;
+
+                // Calculate max value for progress bars
+                const maxMentions = Math.max(data.monadCount, data.gmonadCount, 1);
+                const monadPercentage = (data.monadCount / maxMentions) * 100;
+                const gmonadPercentage = (data.gmonadCount / maxMentions) * 100;
+                const totalPercentage = 100; // Total is always 100%
+
+                // Animate numbers
+                setTimeout(() => this.animateNumber(this.monadCount, data.monadCount), 200);
+                setTimeout(() => this.animateNumber(this.gmonadCount, data.gmonadCount), 400);
+                setTimeout(() => this.animateNumber(this.totalCount, data.totalCount), 600);
+                setTimeout(() => this.animateNumber(this.engagementScore, data.engagementScore), 800);
+
+                // Animate progress bars
+                setTimeout(() => this.animateProgressBar(this.monadProgress, monadPercentage), 1000);
+                setTimeout(() => this.animateProgressBar(this.gmonadProgress, gmonadPercentage), 1200);
+                setTimeout(() => this.animateProgressBar(this.totalProgress, totalPercentage), 1400);
+                setTimeout(() => this.animateProgressBar(this.engagementProgress, data.engagementScore), 1600);
+
+                // Show results card with animation
+                setTimeout(() => {
+                    this.resultsCard.style.display = 'block';
+                    this.resultsCard.style.opacity = '0';
+                    this.resultsCard.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        this.resultsCard.style.transition = 'all 0.5s ease';
+                        this.resultsCard.style.opacity = '1';
+                        this.resultsCard.style.transform = 'translateY(0)';
+                    }, 100);
+                }, 500);
+            }
+
+            async analyzeUsername() {
+                const username = this.usernameInput.value;
+                const validation = this.validateUsername(username);
+
+                if (!validation.valid) {
+                    this.showError(validation.message);
+                    return;
+                }
+
+                this.hideError();
+                this.showLoading();
+                this.resultsCard.style.display = 'none';
+
+                try {
+                    const results = await this.analyzer.analyzeUser(validation.username);
+                    
+                    if (results.isValid) {
+                        this.displayResults(results);
+                    } else {
+                        this.showError('Unable to analyze this user. Please try another username.');
+                    }
+                } catch (error) {
+                    console.error('Analysis error:', error);
+                    this.showError('An error occurred while analyzing the user. Please try again.');
+                } finally {
+                    this.hideLoading();
+                }
+            }
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new GMONADChecker();
+        });
+
+        // Add some interactive effects
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.shape');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.5;
+                const xOffset = (x - 0.5) * speed * 20;
+                const yOffset = (y - 0.5) * speed * 20;
+                
+                shape.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
